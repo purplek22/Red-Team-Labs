@@ -22,7 +22,7 @@ nmap -sV -sC 10.129.7.95
 The host was blocking ICMP ping, so I re-ran the scan with `-Pn` to skip host discovery:
 
 ```bash
-nmap -sV -sC -Pn <target-ip>
+nmap -sV -sC -Pn 10.129.7.95
 ```
 
 **Findings:**
