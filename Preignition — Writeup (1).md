@@ -15,7 +15,7 @@ A web server was running an admin login page that was not linked anywhere on the
 Ran an Nmap scan to identify open ports and services:
 
 ```bash
-nmap -sV -p80 <10.129.7.95>
+nmap -sV -p80 10.129.228.37
 ```
 
 **Findings:**
@@ -31,7 +31,7 @@ With only a web server exposed, the next step was web enumeration.
 The main page had no obvious links, so I used Gobuster to brute force hidden pages/directories ("dir busting"):
 
 ```bash
-gobuster dir -u http://<target-ip> -w /usr/share/wordlists/dirb/common.txt -x php
+gobuster dir -u http://10.129.228.37 -w /usr/share/wordlists/dirb/common.txt -x php
 ```
 
 **Finding:** Gobuster discovered `admin.php`, returning an HTTP **200** status code (confirming the page exists and loads).
@@ -43,7 +43,7 @@ gobuster dir -u http://<target-ip> -w /usr/share/wordlists/dirb/common.txt -x ph
 1. Visited the discovered page in the browser:
 
    ```
-   http://10.129.7.95/admin.php
+   http://10.129.228.37/admin.php
    ```
 
    This loaded an admin login form.
