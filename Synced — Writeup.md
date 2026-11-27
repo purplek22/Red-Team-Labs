@@ -48,7 +48,7 @@ public          Anonymous Share
 "Anonymous Share" indicates no authentication is required. I then listed the contents of the `public` share:
 
 ```bash
-rsync --list-only rsync://<target-ip>/public
+rsync --list-only rsync://10.129.7.95/public
 ```
 
 **Finding:** a `flag.txt` file was present inside the share.
